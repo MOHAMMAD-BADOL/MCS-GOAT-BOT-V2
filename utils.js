@@ -837,10 +837,18 @@ function getGitHubSync() {
         return githubSyncInstance;
 }
 
+// CyberGoat API Class for bot backend services
+class CyberGoatApis {
+  constructor() {
+    this.baseURL = "https://api.cyber-goat.com"; // Your API endpoint
+  }
+}
 
 const utils = {
         CustomError,
         TaskQueue,
+        CyberGoatApis,
+        STBotApis: CyberGoatApis, // Alias for backward compatibility
 
         colors,
         convertTime,

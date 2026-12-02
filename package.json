@@ -1,17 +1,17 @@
 {
-  "name": "st-bot",
+  "name": "cyber-goat-bot",
   "version": "3.0.00",
-  "description": "A simple Bot chat messenger using personal account. Made by ST | Sheikh Tamim",
-  "homepage": "https://github.com/sheikhtamimlover/ST-BOT#readme",
+  "description": "A powerful Facebook Messenger Bot with animated dashboards, slots, banking system, and AI features.",
+  "homepage": "https://github.com/cyber-api/CYBER-GOAT-BOT-v2#readme",
   "bugs": {
-    "url": "https://github.com/sheikhtamimlover/ST-BOT/issues"
+    "url": "https://github.com/cyber-api/CYBER-GOAT-BOT-v2/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sheikhtamimlover/ST-BOT.git"
+    "url": "git+https://github.com/cyber-api/CYBER-GOAT-BOT-v2.git"
   },
   "license": "MIT",
-  "author": "ST | Sheikh Tamim",
+  "author": "CYBER BOT COMMUNITY",
   "main": "index.js",
   "scripts": {
     "start": "node index.js"

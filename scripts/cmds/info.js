@@ -15,10 +15,10 @@ module.exports = {
   },
 
   onStart: async function ({ message }) {
-    const authorName = "ST | Sheikh Tamim";
+    const authorName = "CYBER GOAT BOT";
     const ownAge = "⫷ 21 Years Old ⫸";
-    const messenger = "m.me/sheikhtamimlover";
-    const authorFB = "https://facebook.com/sheikhtamimlover";
+    const messenger = "m.me/mahbub.ullash";
+    const authorFB = "https://facebook.com/mahbub.ullash";
     const authorNumber = "+88017XXXXXXX";
     const Status = "⫷ 💫 Keep Calm & Code On 💫 ⫸";
 

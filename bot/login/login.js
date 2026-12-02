@@ -907,14 +907,6 @@ async function startBot(loginWithEmail, useSecondaryAccount = false) {
     global.GoatBot.currentAccount = "primary";
   }
 
-  const currentVersion = require("../../package.json").version;
-  const tooOldVersion = (await axios.get("https://raw.githubusercontent.com/sheikhtamimlover/ST-Handlers/refs/heads/main/ststartedversion.txt")).data || "0.0.0";
-  // nếu version cũ hơn
-  if ([-1, 0].includes(compareVersion(currentVersion, tooOldVersion))) {
-    log.err("VERSION", getText('version', 'tooOldVersion', colors.yellowBright('node update')));
-    process.exit();
-  }
-
   if (global.GoatBot.Listening)
     await stopListening();
 

@@ -119,7 +119,7 @@ module.exports = {
         };
 
         const response = `╭─────────────────────────────────╮
-│           🤖 ST BOT STATUS           │
+│     🤖 CYBER GOAT BOT STATUS      │
 ╰─────────────────────────────────╯
 
 📡 Network Performance

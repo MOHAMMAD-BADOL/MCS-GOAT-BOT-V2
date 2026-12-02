@@ -412,7 +412,7 @@ module.exports = {
         ctx.fillStyle = "#ffffff70";
         ctx.font = "20px Arial";
         ctx.textAlign = "center";
-        ctx.fillText("🎰 Powered by ST | Sheikh Tamim 🎰", width/2, height - 20);
+        ctx.fillText("🎰 Powered by CYBER GOAT BOT 🎰", width/2, height - 20);
         
         encoder.addFrame(ctx);
       }

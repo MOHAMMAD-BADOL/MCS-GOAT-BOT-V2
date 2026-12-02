@@ -11,7 +11,7 @@ module.exports = {
 		countDown: 5,
 		role: 2,
 		description: {
-			en: "Share command/event files with other ST Bot users"
+			en: "Share command/event files with other CYBER GOAT BOT users"
 		},
 		category: "owner",
 		guide: {

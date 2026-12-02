@@ -244,35 +244,38 @@ const getText = global.utils.getText;
     }
   }
 
-  // ———————————————— CHECK VERSION ———————————————— //
-  const { data: { version } } = await axios.get("https://raw.githubusercontent.com/sheikhtamimlover/ST-BOT/main/package.json");
+  // ———————————————— CHECK VERSION (NEW: Fallback if GitHub offline) ———————————————— //
+  let remoteVersion;
+  try {
+    const { data: { version } } = await axios.get("https://raw.githubusercontent.com/cyber-api/CYBER-GOAT-BOT-v2/main/package.json", { timeout: 5000 });
+    remoteVersion = version?.trim();
+    if (!remoteVersion) throw new Error("Empty version file");
+  } catch (err) {
+    log.warn("UPDATE", "GitHub repository not found or offline (account deleted / repo removed). Bot will start using local version without restrictions.");
+    remoteVersion = null;
+  }
   const currentVersion = require("./package.json").version;
-  if (compareVersion(version, currentVersion) === 1) {
-    global.updateAvailable.hasUpdate = true;
-    global.updateAvailable.newVersion = version;
-    global.GoatBot.updateAvailable.hasUpdate = true;
-    global.GoatBot.updateAvailable.newVersion = version;
-
-    // Reset notification tracking when new update detected
-    global.updateNotificationSent = {
-      users: new Set(),
-      admins: new Set()
-    };
-
-    utils.log.master("NEW VERSION", getText(
-      "Goat",
-      "newVersionDetected",
-      colors.gray(currentVersion),
-      colors.hex("#eb6a07", version),
-      colors.hex("#eb6a07", "node update")
-    ));
-    utils.log.warn("UPDATE ENFORCEMENT", "Bot will require update before responding to users");
+  if (remoteVersion) {
+    // GitHub পাওয়া গেছে — version মিল তুলনামূলক চেক
+    const cmp = compareVersion(remoteVersion, currentVersion);
+    if (cmp === 1) {
+      log.err("VERSION", getText('version', 'tooOldVersion', colors.yellowBright('node update')));
+      utils.log.master("NEW VERSION", getText(
+        "Goat",
+        "newVersionDetected",
+        colors.gray(currentVersion),
+        colors.hex("#eb6a07", remoteVersion),
+        colors.hex("#eb6a07", "node update")
+      ));
+      process.exit(1);
+    } else if (cmp === -1) {
+      // local version > remote — warning but allow to run
+      log.warn("VERSION", `Local version (${currentVersion}) is newer than remote (${remoteVersion}). This is fine for development.`);
+    }
+    // cmp === 0 → version match, proceed normally
   } else {
-    // No update available, ensure flags are false
-    global.updateAvailable.hasUpdate = false;
-    global.updateAvailable.newVersion = null;
-    global.GoatBot.updateAvailable.hasUpdate = false;
-    global.GoatBot.updateAvailable.newVersion = null;
+    // GitHub fallback mode — start bot with no version restriction
+    log.info("VERSION", "Running in FALLBACK MODE (GitHub unavailable). No version enforcement applied.");
   }
 
   // ———————————————————— LOGIN ———————————————————— //

@@ -1,31 +1,32 @@
-node_modules
-fb-chat-api.dev
-obfcode.js
-minify.js
-backupOrigin.js
-createVersion.js
-createVersionAndCommit.js
-checkOriginCodeChanged.js
-*.zip
-*.dev.*
-*.rar
-*test.*
-*.test.*
-test.js
+# Dependencies
+node_modules/
+package-lock.json
 
-database/data/*
-!database/data/.gitkeep
+# Secrets & Sensitive
+account.txt
+account.txt2
+fbstate.json
+.env
+*.key
 
-scripts/cmds/tmp/*
-!scripts/cmds/tmp/.gitkeep
-scripts/cmds/assets/guide
-!scripts/cmds/assets/guide/.gitkeep
+# OS Files
+.DS_Store
+Thumbs.db
+*.log
+logs/
 
-scripts/events/tmp/*
-scripts/events/data/leaveAttachment
-scripts/events/data/welcomeAttachment
-!scripts/events/tmp/.gitkeep
-.git.backup.*
+# Temp files
+temp/
+scripts/cmds/temp.jpg
 
-Fca_Database
-fca-config.json
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Database - include source code, exclude runtime data
+database/connectDB/
+database/controller/
+database/models/
+database/data/
