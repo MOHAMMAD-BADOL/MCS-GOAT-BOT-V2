@@ -27,8 +27,8 @@
     "notes": "Bio update system. When enabled, bot will update user bio on startup. If updateOnce is true, bio will only be updated once and not on every restart. Leave bioText empty to disable."
   },
   "antiInbox": true,
-  "nickNameBot": "ST | BOT",
-  "prefix": "!",
+  "nickNameBot": "MCS | BOT",
+  "prefix": "/",
   "usePrefix": {
     "enable": true,
     "adminUsePrefix": {
@@ -76,7 +76,7 @@
     "socket": {
       "enable": true,
       "channelName": "uptime",
-      "verifyToken": "stbotkey"
+      "verifyToken": "mcsbotkey"
     }
   },
   "updateNotification": {
@@ -140,7 +140,7 @@
       "enable": false,
       "adminId": ""
     },
-    "message": "🤖 ST-BOT is online and ready!",
+    "message": "🤖 MCS-BOT is online and ready!",
     "notes": "Bot startup notification settings. @msgr thread IDs are sent after E2EE is fully ready."
   },
   "threadApproval": {
@@ -214,7 +214,7 @@
     "selfListenEvent": true,
     "autoMarkDelivery": false,
     "autoReconnect": false,
-    "notes": "Document here: https://github.com/sheikhtamimlover/fb-chat-api/blob/master/DOCS.md#apisetoptionsoptions "
+    "notes": "Document here: https://github.com/MOHAMMAD-BADOL/MCS-GOAT-BOT-V2/blob/master/DOCS.md#apisetoptionsoptions "
   },
   "enableTypingIndicator": true,
   "typingDuration": 1000,
@@ -231,8 +231,8 @@
     "openrouter": {
       "apiKey": "",
       "model": "google/gemini-2.5-flash",
-      "siteUrl": "https://github.com/sheikhtamimlover/ST-BOT",
-      "title": "STAI",
+      "siteUrl": "https://github.com/MOHAMMAD-BADOL/MCS-GOAT-BOT-V2",
+      "title": "MCSAI",
       "temperature": 0.45,
       "maxTokens": 4000,
       "reasoningEffort": "medium",
@@ -269,7 +269,7 @@
     "allowWebSearch": true,
     "allowMatureLanguage": true,
     "saveChatHistory": true,
-    "notes": "STAI multi-provider AI agent. Set 'provider' to choose backend: 'openrouter' (openrouter.ai), 'groq' (console.groq.com, fast), or 'stfree' (Cloudflare AI, free tier). Switch at runtime with: !stai -provider groq | !stai -provider openrouter | !stai -provider stfree. Each provider has its own sub-object with apiKey/model settings. STAI is owner-only (role:2) — it can read/write project files, run shell commands, hot-load scripts, and store history."
+    "notes": "MCSAI multi-provider AI agent. Set 'provider' to choose backend: 'openrouter' (openrouter.ai), 'groq' (console.groq.com, fast), or 'stfree' (Cloudflare AI, free tier). Switch at runtime with: !stai -provider groq | !stai -provider openrouter | !stai -provider stfree. Each provider has its own sub-object with apiKey/model settings. MCSAI is owner-only (role:2) — it can read/write project files, run shell commands, hot-load scripts, and store history."
   },
   "githubIntegration": {
     "enable": false,
