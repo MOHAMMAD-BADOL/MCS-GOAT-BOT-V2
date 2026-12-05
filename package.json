@@ -1,17 +1,17 @@
 {
-  "name": "cyber-goat-bot",
-  "version": "3.0.00",
-  "description": "A powerful Facebook Messenger Bot with animated dashboards, slots, banking system, and AI features.",
-  "homepage": "https://github.com/cyber-api/CYBER-GOAT-BOT-v2#readme",
+  "name": "mcs-goat-bot-v2",
+  "version": "1.0.0",
+  "description": "MCS GOAT BOT V2 - A powerful Facebook Messenger Bot by MOHAMMAD BADOL",
+  "homepage": "https://github.com/MOHAMMAD-BADOL/MCS-GOAT-BOT-V2#readme",
   "bugs": {
-    "url": "https://github.com/cyber-api/CYBER-GOAT-BOT-v2/issues"
+    "url": "https://github.com/MOHAMMAD-BADOL/MCS-GOAT-BOT-V2/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/cyber-api/CYBER-GOAT-BOT-v2.git"
+    "url": "git+https://github.com/MOHAMMAD-BADOL/MCS-GOAT-BOT-V2.git"
   },
   "license": "MIT",
-  "author": "CYBER BOT COMMUNITY",
+  "author": "MOHAMMAD BADOL",
   "main": "index.js",
   "scripts": {
     "start": "node index.js"
