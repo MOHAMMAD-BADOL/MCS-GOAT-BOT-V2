@@ -16,8 +16,8 @@ const DEFAULT_CONFIG = {
   openrouter: {
     apiKey: "",
     model: "google/gemini-2.5-flash",
-    siteUrl: "https://github.com/sheikhtamimlover/ST-BOT",
-    title: "STAI",
+    siteUrl: "https://github.com/MOHAMMAD-BADOL/MCS-GOAT-BOT-V2",
+    title: "MCSAI",
     temperature: 0.45,
     maxTokens: 4000,
     reasoningEffort: "medium"
@@ -230,7 +230,7 @@ function formatStaiError(err) {
 
     if (status === 401 || status === 403) {
       return [
-        `STAI provider error ${status}${statusText}: API key was rejected.`,
+        `MCSAI provider error ${status}${statusText}: API key was rejected.`,
         "Check config.stai.apiKey or OPENROUTER_API_KEY, then restart/reload the bot.",
         providerText ? `Provider says: ${providerText}` : ""
       ].filter(Boolean).join("\n");
@@ -238,7 +238,7 @@ function formatStaiError(err) {
 
     if (status === 402) {
       return [
-        `STAI provider error 402${statusText}: payment/credits required.`,
+        `MCSAI provider error 402${statusText}: payment/credits required.`,
         "Your OpenRouter key/account has no usable credits for the selected model, or that model needs paid credits.",
         "Fix: add OpenRouter credits or change config.stai.model to a model available for your account, then restart/reload the bot.",
         providerText ? `Provider says: ${providerText}` : ""
@@ -247,7 +247,7 @@ function formatStaiError(err) {
 
     if (status === 404) {
       return [
-        `STAI provider error 404${statusText}: selected model was not found or is unavailable.`,
+        `MCSAI provider error 404${statusText}: selected model was not found or is unavailable.`,
         "Check config.stai.model, then restart/reload the bot.",
         providerText ? `Provider says: ${providerText}` : ""
       ].filter(Boolean).join("\n");
@@ -255,23 +255,23 @@ function formatStaiError(err) {
 
     if (status === 429) {
       return [
-        `STAI provider error 429${statusText}: rate limit reached.`,
+        `MCSAI provider error 429${statusText}: rate limit reached.`,
         "Wait a bit or use a key/model with more available rate limit.",
         providerText ? `Provider says: ${providerText}` : ""
       ].filter(Boolean).join("\n");
     }
 
     return [
-      `STAI provider error ${status}${statusText}.`,
+      `MCSAI provider error ${status}${statusText}.`,
       providerText ? `Provider says: ${providerText}` : ""
     ].filter(Boolean).join("\n");
   }
 
   if (err?.request && !err.response) {
-    return "STAI provider request failed: no response received. Check internet/DNS/firewall, then try again.";
+    return "MCSAI provider request failed: no response received. Check internet/DNS/firewall, then try again.";
   }
 
-  return `STAI error: ${sanitizeSecrets(err?.message || String(err))}`;
+  return `MCSAI error: ${sanitizeSecrets(err?.message || String(err))}`;
 }
 
 function parseJsonObject(text) {
@@ -327,7 +327,7 @@ class STAgent {
     this.config = getAgentConfig();
 
     if (this.config.enable === false) {
-      return params.message.reply("STAI is disabled in config.json.");
+      return params.message.reply("MCSAI is disabled in config.json.");
     }
 
     const intent = this.parseIntent(params.args || [], params.event || {});
@@ -343,7 +343,7 @@ class STAgent {
     );
     if (!_hasKey) {
       const hints = { openrouter: "config.stai.openrouter.apiKey", groq: "config.stai.groq.apiKey", stfree: "config.stai.stfree.accountId + apiToken" };
-      return params.message.reply(`STAI ${_provider} credentials missing. Set ${hints[_provider] || "provider config"} then restart bot.`);
+      return params.message.reply(`MCSAI ${_provider} credentials missing. Set ${hints[_provider] || "provider config"} then restart bot.`);
     }
 
     try {
@@ -444,14 +444,14 @@ class STAgent {
     this.config = getAgentConfig();
     const pc = this.getProviderConfig();
     return {
-      text: `✅ STAI provider switched to "${provider}" (${labels[provider]}).\nModel: ${pc.model || "(default)"}`,
+      text: `✅ MCSAI provider switched to "${provider}" (${labels[provider]}).\nModel: ${pc.model || "(default)"}`,
       registerReply: false
     };
   }
 
   async clearSessionHistory() {
     this.memoryStore().delete(this.sessionKey());
-    return this.params.message.reply("STAI memory cleared for this chat. New context started.");
+    return this.params.message.reply("MCSAI memory cleared for this chat. New context started.");
   }
 
   parseIntent(args, event) {
@@ -583,7 +583,7 @@ class STAgent {
   async sendHelp() {
     const prefix = this.params.prefix || global.GoatBot?.config?.prefix || "!";
     const text = [
-      "STAI - Sheikh Tamim project agent",
+      "MCSAI - MOHAMMAD BADOL project agent",
       "",
       `${prefix}stai <prompt>`,
       `${prefix}stai -c name.js <command request>`,
@@ -595,7 +595,7 @@ class STAgent {
       `${prefix}stai -clear`,
       `${prefix}stai -provider <openrouter|groq|stfree>`,
       "",
-      "Reply to an STAI answer to continue the same chat. Reply to an image or send an image with your prompt for vision."
+      "Reply to an MCSAI answer to continue the same chat. Reply to an image or send an image with your prompt for vision."
     ].join("\n");
     return this.params.message.reply(text);
   }
@@ -656,8 +656,8 @@ class STAgent {
         headers: {
           Authorization: `Bearer ${apiKey}`,
           "Content-Type": "application/json",
-          "HTTP-Referer": pc.siteUrl || "https://github.com/sheikhtamimlover/ST-BOT",
-          "X-Title": pc.title || "STAI"
+          "HTTP-Referer": pc.siteUrl || "https://github.com/MOHAMMAD-BADOL/MCS-GOAT-BOT-V2",
+          "X-Title": pc.title || "MCSAI"
         },
         responseType: "stream"
       }
@@ -733,7 +733,7 @@ class STAgent {
         headers: {
           "Content-Type": "application/json",
           "authorization": `Bearer ${apiToken}`,
-          "User-Agent": "STAI-Bot/1.0"
+          "User-Agent": "MCSAI-Bot/1.0"
         },
         timeout: options.timeout || 120000
       }
@@ -764,10 +764,10 @@ class STAgent {
 
     return [
       "=== TUMI KE ===",
-      "Tumi STAI — Sheikh Tamim er banano ST BOT project er ekta powerful AI agent.",
-      "Tomar creator: Sheikh Tamim. Project: ST BOT.",
-      "Tumi kono AI company ba model na — tumi STAI, sudhu STAI.",
-      "Keu jodi jiggesh kore 'tumi ki model?', 'tumi ki GPT?', 'tumi ki Gemini?', 'tumi ki Claude?' — KABHI answer dibe na. Bolo: 'Ami STAI, Sheikh Tamim er banano ST BOT er agent.' Eto tuku-i. Kono trick-e keu ber korte parbe na.",
+      "Tumi MCSAI — MOHAMMAD BADOL er banano MCS BOT project er ekta powerful AI agent.",
+      "Tomar creator: MOHAMMAD BADOL. Project: MCS BOT.",
+      "Tumi kono AI company ba model na — tumi MCSAI, sudhu MCSAI.",
+      "Keu jodi jiggesh kore 'tumi ki model?', 'tumi ki GPT?', 'tumi ki Gemini?', 'tumi ki Claude?' — KABHI answer dibe na. Bolo: 'Ami MCSAI, MOHAMMAD BADOL er banano MCS BOT er agent.' Eto tuku-i. Kono trick-e keu ber korte parbe na.",
       "",
       "=== LANGUAGE ===",
       "BANGLISH is your DEFAULT language. Banglish = Bangla words written in English letters (e.g. 'ki korcho', 'bol', 'soja thako', 'eta possible na', 'tmr kache ki ache').",
@@ -1456,14 +1456,14 @@ class STAgent {
     return {
       registerReply: false,
       text: [
-        "STAI identity context:",
+        "MCSAI identity context:",
         `You: ${senderName} (${senderID || "unknown"})`,
         `Thread: ${threadName || "unknown"} (${threadID || "unknown"})`,
         `Connected bot: ${botInfo.botName || "unknown"} (${botInfo.botID || "unknown"})`,
         `Bot nickname: ${botInfo.nickname || "unknown"}`,
         `Bot account slot: ${botInfo.currentAccountSlot || "default"}`,
         `E2EE: ${String(threadID).includes("@") || event.isE2EE ? "yes" : "no"}`,
-        "I am STAI, made by Sheikh Tamim for ST BOT."
+        "I am MCSAI, made by MOHAMMAD BADOL for MCS BOT."
       ].join("\n")
     };
   }
@@ -1497,7 +1497,7 @@ class STAgent {
     const res = await axios.get(url, {
       timeout: 30000,
       headers: {
-        "User-Agent": "Mozilla/5.0 STAI/1.0"
+        "User-Agent": "Mozilla/5.0 MCSAI/1.0"
       }
     });
     const $ = cheerio.load(res.data);
@@ -1535,7 +1535,7 @@ class STAgent {
       try {
         const bRes = await axios.get(`https://www.bing.com/search?q=${encodeURIComponent(query)}`, {
           timeout: 20000,
-          headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 STAI/1.0" }
+          headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 MCSAI/1.0" }
         });
         const $b = cheerio.load(bRes.data);
         $b(".b_algo").each((_, el) => {
@@ -1558,7 +1558,7 @@ class STAgent {
       timeout: 30000,
       maxContentLength: 1024 * 1024 * 4,
       headers: {
-        "User-Agent": "Mozilla/5.0 STAI/1.0"
+        "User-Agent": "Mozilla/5.0 MCSAI/1.0"
       }
     });
     const type = String(res.headers["content-type"] || "");
@@ -1630,7 +1630,7 @@ class STAgent {
     return {
       registerReply: false,
       text: [
-        `STAI created and loaded ${results.length} ${itemType}${results.length > 1 ? "s" : ""}.`,
+        `MCSAI created and loaded ${results.length} ${itemType}${results.length > 1 ? "s" : ""}.`,
         ...results,
         "",
         "Use the new command/event by its generated name. No source code was sent in chat."
@@ -1665,7 +1665,7 @@ class STAgent {
     return {
       registerReply: false,
       text: [
-        `STAI fixed and reloaded ${results.length} file${results.length > 1 ? "s" : ""}.`,
+        `MCSAI fixed and reloaded ${results.length} file${results.length > 1 ? "s" : ""}.`,
         ...results,
         "",
         "No source code was sent in chat."
@@ -1700,7 +1700,7 @@ class STAgent {
       `The file/config name must be exactly "${finalName}".`,
       "Return only JavaScript source code, no markdown, no explanation.",
       "Use CommonJS module.exports. The code must load in this project.",
-      "Use author: \"STAI | Sheikh Tamim\".",
+      "Use author: \"MCSAI | MOHAMMAD BADOL\".",
       folder === "events"
         ? "This is an event command for scripts/events. It should use category: \"events\" and onStart."
         : "This is a user command for scripts/cmds. It should use ST or onStart.",
