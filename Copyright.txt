@@ -1,5 +1,3 @@
-@author CYBER BOT COMMUNITY
-! Original source by NTKhang: https://github.com/ntkhang03/Goat-Bot-V2
-! Updated and maintained by CYBER BOT COMMUNITY: https://github.com/cyber-api/CYBER-GOAT-BOT-v2
-! Please respect both original and current maintainer
-Thank you for using CYBER GOAT BOT v3.0.00
+@author MOHAMMAD BADOL
+MCS GOAT BOT V2
+https://github.com/MOHAMMAD-BADOL/MCS-GOAT-BOT-V2
